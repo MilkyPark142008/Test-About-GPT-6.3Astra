@@ -1,1 +1,5 @@
-# test-about-GPT-6Astra
+整个仓库代码GPT-6Astra生成
+包括
+1.3D赛车游戏 
+2.鹈鹕骑自行车（2D/3D）
+3.一个射击小游戏

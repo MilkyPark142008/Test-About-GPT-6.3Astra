@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鹈鹕骑车去看海</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#93deed;color:#192f44;font-family:system-ui,sans-serif}main,canvas,#scene,#grain{position:absolute;inset:0;width:100%;height:100%;display:block}main{overflow:hidden;isolation:isolate}#grain{opacity:.055;pointer-events:none;mix-blend-mode:multiply}#scene{overflow:visible;pointer-events:none}#controls{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:6px;background:#fffbed;border:2.5px solid #192f44;border-radius:50px;box-shadow:0 4px #192f44,0 8px 18px #60391c24;user-select:none}button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0;border:0;border-radius:28px;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:800 16px system-ui,sans-serif;transition:background .16s,transform .14s}button:hover{background:#ffeab1}button:active{transform:scale(.91)}button:focus-visible{outline:3px solid #007f95;outline-offset:3px}button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#toggle{background:#ffcb49;border:2px solid #192f44}#toggle:hover{background:#ffb932}#speed{width:83px}#bell{margin-right:3px}#controls i{height:22px;width:1.5px;background:#192f4436}#bell.ring svg{animation:ring .46s ease-out}@keyframes ring{20%,60%{transform:rotate(20deg)}40%,80%{transform:rotate(-20deg)}}@media(max-height:510px){#controls{transform:translateX(-50%) scale(.8);transform-origin:bottom;bottom:2%}}
+</style>
+</head>
+<body>
+<main aria-label="海边的骑行小动画">
+<canvas id="coast" aria-hidden="true"></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" id="scene" role="img" aria-label="一只戴红帽、系红围巾的白鹈鹕，踩着红色自行车沿海岸骑行" viewBox="-310 -550 620 680">
+<defs>
+ <linearGradient id="plumage" x2="0.3" y2="1"><stop offset="0.5" stop-color="#fffdf1"/><stop offset="1" stop-color="#dae9e8"/></linearGradient>
+ <linearGradient id="pouch" x2="0.1" y2="1"><stop stop-color="#ffb234"/><stop offset="1" stop-color="#ff7745"/></linearGradient>
+ <g id="wheel">
+  <circle r="89" fill="#fffcdf" fill-opacity=".16" stroke="#192f44" stroke-width="13"/>
+  <circle r="85" fill="none" stroke="#fff5cc" stroke-width="6"/>
+  <circle r="81" fill="none" stroke-width="2.8"/>
+  <g id="spokes" stroke-width="1.55" stroke="#334e60" opacity=".78"></g>
+  <path d="M-14 -75Q0 -78 14 -75" stroke="#f8fcf9" stroke-width="4" fill="none"/>
+  <rect x="-5" y="51" width="10" height="22" rx="4" fill="#ffc342" stroke-width="2.5"/>
+  <circle r="11" fill="#eff7f1" stroke-width="4"/><circle r="4.5" fill="#192f44" stroke="none"/>
+ </g>
+ <g id="foot" stroke-width="4.5">
+  <rect x="-23" y="-3" width="46" height="10" rx="4" fill="#233b4b"/>
+  <path d="M-12 -20Q-20 -6 -12 -3Q7 0 32 -3Q44 -6 34 -12L28 -14Q32 -22 17 -19Q18 -25 6 -22L-3 -19Z" fill="#ffac30"/>
+  <path d="M28 -14L14 -12M17 -19L9 -16" fill="none" stroke="#df671d" stroke-width="2.6"/>
+ </g>
+ <g id="leg"><path d="M0 0" fill="none" stroke-width="18"/><path d="M0 0" fill="none" stroke="#ffad31" stroke-width="9"/></g>
+ <path id="tubes" d="M-145 -96L-56 -205L-12 -89L-145 -96M-56 -205L93 -205L-12 -89M88 -226L108 -167Q125 -112 145 -96"/>
+ <path id="fork" d="M-67 -232L-52 -193M91 -214L80 -246Q74 -260 104 -260"/>
+</defs>
+<g id="ride" fill="#fffdf3" stroke="#192f44" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+ <ellipse cx="1" cy="0" rx="251" ry="11" stroke="none" fill="#a65c31" opacity=".23"/>
+ <ellipse cx="-145" cy="0" rx="54" ry="4" stroke="none" fill="#774525" opacity=".3"/><ellipse cx="145" cy="0" rx="54" ry="4" stroke="none" fill="#774525" opacity=".3"/>
+ <g transform="translate(-145 -96)"><use href="#wheel" id="backWheel"/></g>
+ <g transform="translate(145 -96)"><use href="#wheel" id="frontWheel"/></g>
+ <g fill="none"><path d="M-247 -119A105 105 0 0 1 -93 -187M72 -172A105 105 0 0 1 222 -167" stroke-width="11"/><path d="M-247 -119A105 105 0 0 1 -93 -187M72 -172A105 105 0 0 1 222 -167" stroke="#f85a43" stroke-width="4.5"/></g>
+ <g id="farLeg" stroke="#192f44" fill="none"><path stroke-width="18"/><path stroke="#ea862c" stroke-width="9"/></g>
+ <path id="farCrank" stroke-width="10"/><use id="farFoot" href="#foot"/>
+ <g fill="none"><use href="#fork" stroke-width="14"/><use href="#fork" stroke="#c6dadb" stroke-width="6"/>
+ <use href="#tubes" stroke-width="17"/><use href="#tubes" stroke="#fb4b3c" stroke-width="9"/>
+ <path d="M-37 -207H65M-4 -103L86 -201M101 -194L109 -169" stroke="#ffa66d" stroke-width="2.8"/>
+ <path d="M47 -200L53 -210M60 -200L66 -210" stroke="#ffde71" stroke-width="5"/></g>
+ <path d="M-148 -108L-12 -115A26 26 0 1 1 -12 -63L-148 -84A12 12 0 0 1 -148 -108Z" fill="#ff6045"/>
+ <path d="M-136 -97L-54 -93" stroke="#ffd393" stroke-width="4"/>
+ <circle cx="-145" cy="-96" r="5" fill="#fff4cd" stroke-width="3"/><circle cx="145" cy="-96" r="6" fill="#fff4cd" stroke-width="3"/>
+ <circle cx="-12" cy="-89" r="18" fill="#fdf7dd"/>
+ <path d="M-116 -237Q-123 -252 -95 -252L-22 -245Q-8 -238 -19 -233Q-65 -218 -99 -226Q-110 -228 -116 -237Z" fill="#24374a"/>
+ <path d="M-108 -237Q-82 -231 -66 -234" fill="none" stroke="#91564a" stroke-width="4"/>
+ <g id="rider">
+  <g id="scarfTails" fill="#ef4235"><path d="M-41 -330Q-96 -368 -152 -351Q-191 -338 -213 -349L-202 -332L-220 -323Q-190 -309 -144 -326Q-87 -344 -49 -309Z"/><path d="M-50 -335Q-80 -365 -124 -371Q-180 -379 -200 -402L-195 -380L-215 -376Q-189 -350 -139 -349Q-91 -347 -59 -316Z" fill="#ff5a41"/><path d="M-181 -387L-192 -363M-179 -342L-176 -323" stroke="#ffdc87" stroke-width="7"/></g>
+  <path d="M-119 -266Q-182 -266 -231 -308Q-235 -318 -208 -315Q-235 -338 -203 -331L-131 -311Z" fill="#314a5d"/>
+  <path d="M-38 -397C-36 -361 -73 -343 -110 -331Q-163 -312 -207 -322Q-198 -303 -173 -294C-158 -268 -115 -239 -69 -237C-20 -231 31 -249 42 -294Q50 -324 34 -357L38 -396Z" fill="url(#plumage)"/>
+  <path d="M-173 -295Q-139 -293 -110 -309M-147 -271Q-120 -269 -99 -283" stroke="#a9c7cf" stroke-width="4" fill="none"/>
+  <g id="head">
+   <path d="M-46 -361C-64 -376 -72 -399 -65 -428Q-80 -422 -81 -432Q-72 -454 -44 -463C-8 -495 60 -474 68 -429Q78 -393 39 -357L-4 -342Z" fill="#fffdf2" stroke="none"/>
+   <path d="M-44 -359Q-72 -385 -65 -428Q-80 -422 -81 -432Q-72 -454 -44 -463C-8 -495 60 -474 68 -429Q78 -393 35 -354" fill="none"/>
+   <path d="M-51 -436Q-54 -396 -34 -381Q-38 -394 -28 -402" stroke="none" fill="#d9e9e9"/>
+   <g transform="rotate(-9 -6 -460)">
+    <path d="M-64 -445C-69 -503 24 -526 52 -460Q-10 -464 -64 -445Z" fill="#ff5541"/>
+    <path d="M-22 -495Q-44 -484 -43 -452L-62 -446Q-64 -481 -22 -495Z" fill="#d83c36" stroke="none"/>
+    <path d="M-8 -497Q9 -486 10 -461" fill="none" stroke="#ffcb59" stroke-width="7"/>
+    <ellipse cx="-10" cy="-499" rx="9" ry="5" fill="#ffcc49" stroke-width="4"/>
+    <path d="M-63 -446Q-2 -473 72 -460Q89 -455 74 -450Q31 -453 -6 -449L-55 -438Z" fill="#ff7049"/>
+   </g>
+   <g id="eye"><ellipse cx="15" cy="-425" rx="10" ry="14" fill="#192f44" stroke="none"/><circle cx="18" cy="-431" r="3.6" fill="white" stroke="none"/></g>
+   <path d="M4 -447Q12 -453 22 -447" fill="none" stroke-width="3.8"/>
+   <ellipse cx="-9" cy="-400" rx="15" ry="8" fill="#ffb4a0" stroke="none"/>
+   <path d="M27 -398Q25 -356 61 -324C96 -292 150 -314 186 -332Q226 -350 261 -369L260 -382Z" fill="url(#pouch)"/>
+   <path d="M58 -356Q81 -304 147 -329" fill="none" stroke="#ffc467" stroke-width="5"/>
+   <path d="M26 -396Q30 -413 57 -415Q133 -405 203 -397L254 -390Q282 -384 271 -359Q268 -352 263 -359L257 -371Q164 -374 85 -381Q39 -384 26 -396Z" fill="#ffcb41"/>
+   <path d="M67 -405L207 -388" fill="none" stroke="#fff19b" stroke-width="5"/><path d="M45 -401L53 -401" stroke-width="4"/>
+  </g>
+  <path d="M-54 -361Q-1 -342 38 -361L48 -337Q9 -311 -60 -334Q-73 -349 -54 -361Z" fill="#ff5140"/>
+  <path d="M-14 -328L-7 -350M-2 -327L5 -349" stroke="#ffdb86" stroke-width="5"/>
+  <path d="M-54 -357Q-81 -365 -80 -340Q-69 -318 -50 -336Q-39 -350 -54 -357Z" fill="#ee4132"/>
+ </g>
+ <g id="nearLeg" fill="none"><path stroke-width="19"/><path stroke="#ffad31" stroke-width="10"/></g>
+ <path id="nearCrank" stroke-width="12"/><path id="metal" stroke="#cddde0" stroke-width="5"/>
+ <circle cx="-12" cy="-89" r="5.5" stroke-width="3" fill="#fffbdb"/>
+ <use href="#foot" id="nearFoot"/>
+ <rect x="75" y="-268" width="47" height="16" rx="8" fill="#293e50"/>
+ <path d="M111 -268V-275H131M117 -276Q117 -294 130 -294Q143 -294 143 -276Z" fill="#ffcd39" stroke-width="4"/>
+ <path d="M125 -287L128 -289" stroke="#fffcea" stroke-width="3"/>
+ <g id="wing">
+  <path d="M-103 -297C-104 -330 -52 -336 -19 -308Q28 -278 87 -280Q107 -282 109 -267Q111 -253 91 -254Q96 -240 65 -243Q64 -230 29 -235C-19 -233 -100 -243 -103 -297Z" fill="url(#plumage)"/>
+  <path d="M92 -254Q76 -253 62 -257M65 -243L41 -247M-75 -291Q-59 -265 -37 -273Q-29 -260 -15 -264" fill="none" stroke-width="4"/>
+ </g>
+ <g id="chime" fill="none" stroke-width="5" opacity="0"><path d="M151 -282L165 -287M143 -298L151 -310M152 -267L167 -264"/></g>
+</g>
+</svg>
+<div id="grain"></div>
+<div id="controls" role="group" aria-label="骑行控制">
+<button id="toggle" title="暂停" aria-label="暂停"><svg viewBox="0 0 24 24"><path id="playIcon" fill="currentColor" d="M6 5H9V19H6ZM15 5H18V19H15Z"/></svg></button>
+<button id="speed" title="切换骑行速度" aria-label="切换骑行速度"><svg viewBox="0 0 24 24"><path d="M2 8H12a3 3 0 1 0 -3 -3M4 12h15a2.5 2.5 0 1 0 -2.5 -2.5M2 16H12a3 3 0 1 1 -3 3"/></svg><span id="rate" aria-live="polite">1×</span></button><i></i>
+<button id="bell" title="按响车铃" aria-label="按响车铃"><svg viewBox="0 0 24 24"><path d="M4 17H20Q17.8 14 18 10A6 6 0 0 0 6 10Q6 14 4 17ZM10 20Q12 23 14 20M12 2V4"/></svg></button>
+</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('coast'), c=canvas.getContext('2d'), PI=Math.PI, TAU=PI*2;
+const {sin,cos}=Math;
+function transform(id,t){$(id).setAttribute('transform',t)}
+for(let i=0;i<10;i++){
+ const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+ line.setAttribute('d','M0 -80V80');line.setAttribute('transform',`rotate(${i*18})`);$('spokes').append(line);
+}
+const noise=document.createElement('canvas');noise.width=noise.height=140;
+const nc=noise.getContext('2d'), pixels=nc.createImageData(140,140);
+for(let i=0;i<pixels.data.length;i+=4){let n=Math.random()*255;pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=n;pixels.data[i+3]=255}
+nc.putImageData(pixels,0,0);$('grain').style.backgroundImage=`url(${noise.toDataURL()})`;
+let w,h,s,ground,horizon,shore,dpr,time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1;
+function resize(){
+ w=innerWidth;h=innerHeight;dpr=Math.min(2,devicePixelRatio||1);canvas.width=w*dpr;canvas.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+ s=Math.min(w/614,h/700);ground=Math.min(h*.815,h*.465+254*s);horizon=ground-173*s;shore=ground-61*s;
+ $('scene').setAttribute('viewBox',`0 0 ${w} ${h}`);transform('ride',`translate(${w*.5-11*s} ${ground}) scale(${s})`);
+ draw();
+}
+function ellipse(x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill()}
+function shape(d,color,stroke,width=1){let p=new Path2D(d);if(color){c.fillStyle=color;c.fill(p)}if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke(p)}}
+function gradient(y1,y2,a,b){let g=c.createLinearGradient(0,y1,0,y2);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function at(x,y,k,fn){c.save();c.translate(x,y);c.scale(k,k);fn();c.restore()}
+function wrap(x,total){return ((x%total)+total)%total}
+function cloud(){shape('M-120 0Q-112 -24 -79 -22C-80 -70 -21 -83 2 -49C26 -72 61 -49 61 -26Q100 -27 111 0Z','#fffdf0');ellipse(0,0,115,3,'#fffdf0');ellipse(114,14,34,3,'#fffdf0');ellipse(-86,12,16,2,'#fffdf0')}
+function lighthouse(){
+ shape('M-131 2Q-97 -13 -68 -13L-40 -30L4 -35L49 -24L62 -13L93 -7L115 2Z','#5098a0');
+ shape('M-82 -10Q-42 -48 -6 -38Q26 -44 62 -13L4 -18Z','#73b99a');
+ shape('M-18 -28L-10 -99H10L18 -28Z','#fffbed');shape('M-15 -49L-13 -65H13L15 -49ZM-11 -84L-10 -100H10L11 -84Z','#ea6652');
+ c.fillStyle='#335972';c.fillRect(-14,-103,28,5);c.fillRect(-9,-119,18,16);c.fillStyle='#ffdf7f';c.fillRect(-5,-116,10,11);
+ shape('M-14 -118L0 -131L14 -118Z','#ec6352');shape('M0 -78V-73M0 -39V-33',null,'#335972',5);
+ shape('M-59 -24V-42H-25V-27Z','#fff9db');shape('M-65 -42L-54 -54H-34L-21 -42Z','#f36c50');
+}
+function boat(){shape('M-36 0H36L24 10H-23Z','#3b7081');shape('M-4 -68L-4 -5H-32Z','#fff9e3');shape('M1 -55Q23 -29 27 -5H1Z','#ff8659');ellipse(0,14,46,2,'#dffff0')}
+function grass(){shape('M-19 0L-33 -21Q-14 -14 -9 -5Q-19 -32 -10 -35Q1 -34 2 -8Q10 -32 16 -26Q19 -20 10 -7Q26 -21 32 -15L18 0Z','#559e80');shape('M-8 -2L-17 -15M4 -2L11 -12',null,'#97c475',4)}
+function drawCoast(){
+ const dist=time*321*s, u=Math.min(w/760,h/680), sky=gradient(0,horizon,'#71cfed','#d3f4e9');
+ c.lineJoin=c.lineCap='round';c.fillStyle=sky;c.fillRect(0,0,w,horizon+1);
+ const sunX=w*.803,sunY=horizon*(w<h?.28:.34),sunR=Math.min(w*.083,h*.088);
+ ellipse(sunX,sunY,sunR*1.22,sunR*1.22,'#fff6b644');ellipse(sunX,sunY,sunR,sunR,'#ffdc65');
+ at(sunX,sunY,sunR,()=>{for(let i=0;i<12;i++){c.rotate(PI/6);shape('M1.38 0H1.53',null,'#fff4b3',.065)}});
+ const span=w+380*u;
+ for(const [x,y,k,v] of [[.135,.31,1.18,1],[.42,.16,.46,.7],[.977,.56,1.22,1.2],[.29,.73,.56,.55],[.64,.79,.48,.9]]){
+  at(wrap(w*x+190*u-dist*.026*v,span)-190*u,horizon*y,u*k,cloud);
+ }
+ for(let i=0;i<3;i++)at(w*.235+i*42*u+10*u*sin(time*.45),horizon*.47+u*[-5,-36,-20][i]+sin(time*1.4+i)*4*u,u*[.88,.64,.48][i],()=>{let flap=sin(time*3+i)*4;shape(`M-18 ${flap-7} Q-6 -9 0 2 Q6 -9 18 ${flap-7}`,null,'#37617a',3.5)});
+ for(let i=0;i<2;i++){
+  const width=560*u;
+  c.beginPath();c.moveTo(0,horizon+1);for(let x=0;x<w+6;x+=5){let a=(x+dist*(.027+.02*i))/width*TAU+i*4;c.lineTo(x,horizon-u*(i?13:25)*(1+sin(a)+.35*sin(2.5*a)+.1*cos(7*a)))}c.lineTo(w,horizon+1);c.closePath();c.fillStyle=i?'#76bfc0':'#a4d9d3';c.fill();
+ }
+ c.fillStyle=gradient(horizon,shore,'#36b8c9','#78e1d5');c.fillRect(0,horizon,w,shore-horizon+2);
+ at(wrap(w*.135+140*u-dist*.065,w+280*u)-140*u,horizon+3*u,u*.94,lighthouse);
+ at(wrap(w*.86+55*u-dist*.081,w+110*u)-55*u,horizon+(24+sin(time*2)*2)*s,u*.88,boat);
+ for(let i=0;i<75;i++){
+  let y=(i*.61803)%1, x=wrap(i*157.7*u-dist*(.05+y*.16),w+100*u)-50*u;
+  ellipse(x,horizon+y*(shore-horizon),(4+15*(1+sin(time*1.72+i*18)))*u,1.45*u,i%3?'#f6ffebaf':'#139cbb6b');
+ }
+ c.fillStyle='#fff0bb';c.fillRect(0,shore,w,h-shore);c.fillStyle='#f4cf8d';c.fillRect(0,shore+12*s,w,h-shore);c.fillStyle=gradient(shore,ground+130*s,'#ffde9e','#ffeabc');c.fillRect(0,shore+20*s,w,h-shore);
+ for(let i=-1;i<w/(306*s)+2;i++)at(i*306*s-wrap(dist*.69,306*s),shore+15*s,s,()=>{ellipse(0,0,69,5,'#e5b574');at(-21,0,.65,grass);at(9,0,1,grass);at(41,0,.45,grass)});
+ for(let i=0;i<65;i++){
+  let y=shore+28*s+(i*.38196%1)*(h-shore-28*s),x=wrap(i*123.456*s-dist,w+120*s)-60*s;
+  ellipse(x,y,(3+i%7*(i%3?1.4:5))*s,(1+i%3*.5)*s,i%3?'#e3ad688e':'#fff3cf');
+ }
+ const edge=ground+(h-ground)*.64;
+ for(let i=-1;i<w/(380*s)+2;i++)at(i*380*s-wrap(dist*1.18,380*s),edge,s,()=>{
+  ellipse(0,132,217,120,'#aace74');ellipse(144,110,100,96,'#82be77');at(87,29,1.5,grass);at(-45,34,1.4,grass);at(-10,43,1.5,grass);
+  for(let j=0;j<3;j++)at(41*j-66,12+(j%2)*14,.7+j*.12,()=>{shape('M0 0V38',null,'#559e80',4);for(let a=0;a<5;a++)ellipse(cos(a*TAU/5)*8,sin(a*TAU/5)*8,6,6,'#fffbe3');ellipse(0,0,5,5,'#ffb832')});
+ });
+ c.fillStyle='#aace74';c.fillRect(0,edge+85*s,w,Math.max(0,h-edge-85*s));
+}
+function pedal(side,phase,bob){
+ const x=-12+37*cos(phase),y=-89+37*sin(phase),ax=x-7,ay=y-16,hx=-58,hy=-249+bob;
+ const dx=ax-hx,dy=ay-hy,len=Math.hypot(dx,dy),bend=Math.sqrt(Math.max(0,101*101-len*len/4));
+ const kx=(hx+ax)/2+dy*bend/len,ky=(hy+ay)/2-dx*bend/len;
+ const limb=`M${hx} ${hy} L${kx} ${ky} ${ax} ${ay}`;
+ for(const path of $(side+'Leg').children)path.setAttribute('d',limb);
+ const crank=`M-12 -89L${x} ${y}`;$(side+'Crank').setAttribute('d',crank);if(side==='near')$('metal').setAttribute('d',crank);
+ transform(side+'Foot',`translate(${x} ${y}) rotate(${sin(phase)*7})`);
+}
+function draw(){
+ drawCoast();const phase=time*4.35+.65,bob=2.9*sin(phase*2);
+ for(const id of ['frontWheel','backWheel'])transform(id,`rotate(${time*321/95.5*180/PI})`);
+ pedal('far',phase+PI,bob);pedal('near',phase,bob);
+ transform('rider',`translate(0 ${bob})`);transform('wing',`rotate(${-bob*.36} 92 -265)`);
+ transform('head',`rotate(${sin(phase)*1.9} -12 -353)`);transform('scarfTails',`rotate(${3.1*sin(phase*2.2)+2*sin(phase)} -58 -342)`);
+ const blink=Math.min(1,.09+Math.abs(time%3.8-2.6)*12);transform('eye',`translate(0 -425) scale(1 ${blink}) translate(0 425)`);
+}
+let previous=0;
+function loop(stamp){if(playing){if(previous)time+=Math.min(.06,(stamp-previous)/1000)*speed;draw()}previous=stamp;requestAnimationFrame(loop)}
+function updateControl(){const text=playing?'暂停':'继续骑行';$('toggle').title=text;$('toggle').setAttribute('aria-label',text);$('playIcon').setAttribute('d',playing?'M6 5H9V19H6ZM15 5H18V19H15Z':'M7 4L19 12L7 20Z')}
+$('toggle').onclick=()=>{playing=!playing;updateControl()};
+$('speed').onclick=()=>{speed=speed===1?1.5:speed===1.5?2:speed===2?.5:1;$('rate').textContent=speed+'×'};
+let audio,ringTimer;
+$('bell').onclick=()=>{
+ clearTimeout(ringTimer);$('bell').classList.remove('ring');void $('bell').offsetWidth;$('bell').classList.add('ring');$('chime').setAttribute('opacity',1);
+ ringTimer=setTimeout(()=>$('chime').setAttribute('opacity',0),490);
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;if(!AudioEngine)return;
+ audio=audio||new AudioEngine();audio.resume();
+ for(const [delay,freq,gain] of [[0,1397,.125],[0,3450,.029],[.135,1760,.10],[.135,4290,.018]]){
+  const start=audio.currentTime+delay, tone=audio.createOscillator(),amp=audio.createGain();tone.frequency.value=freq;amp.gain.setValueAtTime(.0001,start);amp.gain.exponentialRampToValueAtTime(gain,start+.006);amp.gain.exponentialRampToValueAtTime(.0001,start+.85);tone.connect(amp);amp.connect(audio.destination);tone.start(start);tone.stop(start+.88);
+ }
+};
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)$('toggle').click()}});
+addEventListener('resize',resize);updateControl();resize();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
